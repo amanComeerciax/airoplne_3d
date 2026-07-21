@@ -1,26 +1,176 @@
 @import "tailwindcss";
 
+@theme {
+  --font-sans: var(--font-figtree), sans-serif;
+}
+
+@custom-variant mobile (@media (max-width: 809.98px));
+@custom-variant md-tablet (@media (min-width: 810px) and (max-width: 1199.98px));
+
+html {
+  scroll-behavior: smooth;
+}
+
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
-}
-
-@theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
-}
-
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+  --ease-spring: cubic-bezier(0.16, 1, 0.3, 1);
+  --background: #000000;
+  --foreground: #ffffff;
 }
 
 body {
-  background: var(--background);
+  background-color: var(--background);
   color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  font-family: var(--font-figtree), sans-serif;
+  overflow-x: hidden;
+}
+
+/* Keyframes */
+@keyframes videoFadeIn {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes revealUp {
+  from {
+    opacity: 0;
+    transform: translateY(80px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes revealRight {
+  from {
+    opacity: 0;
+    transform: translateX(100px);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+@keyframes dotPulse {
+  0%, 100% {
+    opacity: 1;
+    transform: scale(1);
+  }
+  50% {
+    opacity: 0.45;
+    transform: scale(1.45);
+  }
+}
+
+/* Custom Animation Classes */
+.animate-video-fade {
+  animation: videoFadeIn 1.2s ease-in-out forwards;
+}
+
+.reveal-up {
+  opacity: 0;
+  transform: translateY(80px);
+}
+
+.reveal-up.is-revealed {
+  animation: revealUp 0.9s var(--ease-spring) forwards;
+}
+
+.reveal-right {
+  opacity: 0;
+  transform: translateX(100px);
+}
+
+.reveal-right.is-revealed {
+  animation: revealRight 0.9s var(--ease-spring) forwards;
+}
+
+.dot-pulse {
+  animation: dotPulse 1.6s infinite ease-in-out;
+}
+
+/* Underline Hover Effect for Links */
+.nav-link-underline {
+  position: relative;
+}
+
+.nav-link-underline::after {
+  content: '';
+  position: absolute;
+  bottom: -2px;
+  left: 0;
+  width: 100%;
+  height: 1px;
+  background-color: currentColor;
+  transform: scaleX(0);
+  transform-origin: right center;
+  transition: transform 0.4s var(--ease-spring);
+}
+
+.nav-link-underline:hover::after {
+  transform: scaleX(1);
+  transform-origin: left center;
+}
+
+/* Role Link Hover Effect */
+.role-link {
+  transition: transform 0.4s var(--ease-spring), opacity 0.3s ease;
+}
+
+.role-link:hover {
+  transform: translateX(4px);
+}
+
+/* CTA Button Hover Effect */
+.cta-button {
+  position: relative;
+  overflow: hidden;
+  border: 1px solid white;
+  transition: border-color 0.4s var(--ease-spring), color 0.4s var(--ease-spring);
+}
+
+.cta-button::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background-color: #F598F2;
+  transform: translateY(101%);
+  transition: transform 0.4s var(--ease-spring);
+  z-index: 0;
+}
+
+.cta-button:hover::before {
+  transform: translateY(0);
+}
+
+.cta-button:hover {
+  color: #000000;
+  border-color: #F598F2;
+}
+
+/* Accessibility: prefers-reduced-motion */
+@media (prefers-reduced-motion: reduce) {
+  * {
+    animation-delay: 0s !important;
+    animation-duration: 0s !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0s !important;
+    scroll-behavior: auto !important;
+    transform: none !important;
+    opacity: 1 !important;
+  }
+  
+  .reveal-up,
+  .reveal-right {
+    opacity: 1 !important;
+    transform: none !important;
+  }
 }
